@@ -1,6 +1,5 @@
-### Clientes
+INSERT INTO tipos_usuarios(nombre) VALUES ('Cliente'), ('Empleado');
 
-```sql
 INSERT INTO usuarios (
     tipo_id,
     nombre,
@@ -31,15 +30,9 @@ INSERT INTO usuarios (
     (1, 'Sergio Márquez',    'sergio.marquez@hotmail.com','555-8888',  'Av. Sol 45',          'Málaga',    'España', '2022-05-22'),
     (1, 'Beatriz Vega',      'beatriz.vega@gmail.com',   '555-9999',   'Calle Verde 67',      'Alicante',  'España', '2023-03-30'),
     (1, 'Álvaro Ramos',      'alvaro.ramos@gmail.com',   '555-0000',   'Av. Central 55',      'Logroño',   'España', '2022-09-10'),
-     (
-    1, 'Juan Quiroga', 'juan.quiroga@gmail.com', '+57 3001234567', 'Cra 10 #45-20', 'Bogotá', 'Colombia', '2025-06-01'
+    (1, 'Juan Quiroga', 'juan.quiroga@gmail.com', '+57 3001234567', 'Cra 10 #45-20', 'Bogotá', 'Colombia', '2025-06-01'
 );
 
-```
-
-### Empleados
-
-```sql
 INSERT INTO usuarios (
     tipo_id,
     nombre,
@@ -71,7 +64,7 @@ INSERT INTO usuarios (
     (2, 'Rocío López',      'rocio.lopez@empresa.com',       NULL, NULL, NULL, NULL, '2022-02-20'),
     (2, 'Andrés Navas',     'andres.navas@empresa.com',      NULL, NULL, NULL, NULL, '2021-12-13');
     
-    INSERT INTO empleados (
+INSERT INTO empleados (
     usuario_id,
     puesto,
     fecha_contratacion,
@@ -157,11 +150,7 @@ INSERT INTO usuarios (
       (SELECT usuario_id FROM usuarios WHERE email = 'andres.navas@empresa.com'),
       'Desarrollador',         '2021-12-13',3100000.00
     );
-```
 
-### Proveedores
-
-```sql
 INSERT INTO proveedores (
     nombre, email, telefono, direccion, ciudad, pais, fecha_registro
 ) VALUES
@@ -171,13 +160,7 @@ INSERT INTO proveedores (
     ('Accesorios y Más S.A.S.',       'accesorios@ymas.com',        '0342-5554321', 'Av. Central 67',     'Barranquilla','Colombia','2022-11-20'),
     ('Muebles & Diseño S.A.',         'contacto@mueblesydiseno.com','0345-5558765', 'Calle Muebles 12',   'Cartagena','Colombia','2023-02-25'), ('Proveedor XYZ S.A.S.','contacto@provedorxyz.com', '+57 3107654321','Av. Comercio 123', 'Medellín', 'Colombia','2025-05-20'
 );
-```
 
-
-
-### Productos
-
-```sql
 INSERT INTO productos (nombre, categoria, precio, stock) VALUES
 ('Laptop',           'Electrónica',  4148678.51, 50),
 ('Smartphone',       'Electrónica',  2074318.51, 150),
@@ -201,11 +184,6 @@ INSERT INTO productos (nombre, categoria, precio, stock) VALUES
 ('Reloj Inteligente','Electrónica',   622308.00, 100),
 ('Auricular Bluetooth Pro','Accesorios',259900.00,75);
 
-```
-
-### Provedor por Producto
-
-```sql
 INSERT INTO proveedores_productos (proveedor_id, producto_id) VALUES
     (1, 1),
     (2, 1),
@@ -231,11 +209,6 @@ INSERT INTO proveedores_productos (proveedor_id, producto_id) VALUES
     (5, 19),
     (2, 20);
 
-```
-
-### Pedidos
-
-```sql
 INSERT INTO pedidos (cliente_id, empleado_id, fecha_pedido, estado) VALUES
 (1, 1, '2023-02-10', 'Entregado'),
 (2, 2, '2023-02-12', 'Pendiente'),
@@ -263,68 +236,86 @@ INSERT INTO pedidos (
     empleado_id,
     fecha_pedido,
     estado
-) VALUES
+)
+VALUES
     (
       (SELECT usuario_id 
        FROM usuarios 
-       WHERE email = 'juan.perez@example.com'),
-      1,
+       WHERE email = 'ana.perez@gmail.com'),
+      (SELECT empleado_id 
+       FROM empleados e 
+       JOIN usuarios u ON e.usuario_id = u.usuario_id 
+       WHERE u.email = 'carlos.lopez@empresa.com'),
       '2025-06-02',
       'Pendiente'
     ),
     (
       (SELECT usuario_id 
        FROM usuarios 
-       WHERE email = 'juan.perez@example.com'),
-      1,
+       WHERE email = 'ana.perez@gmail.com'),
+      (SELECT empleado_id 
+       FROM empleados e 
+       JOIN usuarios u ON e.usuario_id = u.usuario_id 
+       WHERE u.email = 'carlos.lopez@empresa.com'),
       '2025-06-05',
       'Entregado'
     ),
     (
       (SELECT usuario_id 
        FROM usuarios 
-       WHERE email = 'juan.perez@example.com'),
-      1,
+       WHERE email = 'ana.perez@gmail.com'),
+      (SELECT empleado_id 
+       FROM empleados e 
+       JOIN usuarios u ON e.usuario_id = u.usuario_id 
+       WHERE u.email = 'carlos.lopez@empresa.com'),
       '2025-06-10',
       'Pendiente'
     ),
     (
       (SELECT usuario_id 
        FROM usuarios 
-       WHERE email = 'juan.perez@example.com'),
-      1,
+       WHERE email = 'ana.perez@gmail.com'),
+      (SELECT empleado_id 
+       FROM empleados e 
+       JOIN usuarios u ON e.usuario_id = u.usuario_id 
+       WHERE u.email = 'carlos.lopez@empresa.com'),
       '2025-06-12',
       'Cancelado'
     ),
     (
       (SELECT usuario_id 
        FROM usuarios 
-       WHERE email = 'juan.perez@example.com'),
-      1,
+       WHERE email = 'ana.perez@gmail.com'),
+      (SELECT empleado_id 
+       FROM empleados e 
+       JOIN usuarios u ON e.usuario_id = u.usuario_id 
+       WHERE u.email = 'carlos.lopez@empresa.com'),
       '2025-06-15',
       'Entregado'
     ),
     (
       (SELECT usuario_id 
        FROM usuarios 
-       WHERE email = 'juan.perez@example.com'),
-      1,
+       WHERE email = 'ana.perez@gmail.com'),
+      (SELECT empleado_id 
+       FROM empleados e 
+       JOIN usuarios u ON e.usuario_id = u.usuario_id 
+       WHERE u.email = 'carlos.lopez@empresa.com'),
       '2025-06-18',
       'Pendiente'
     ),
     (
       (SELECT usuario_id 
        FROM usuarios 
-       WHERE email = 'juan.perez@example.com'),
-      1,
+       WHERE email = 'ana.perez@gmail.com'),
+      (SELECT empleado_id 
+       FROM empleados e 
+       JOIN usuarios u ON e.usuario_id = u.usuario_id 
+       WHERE u.email = 'carlos.lopez@empresa.com'),
       '2025-06-20',
       'Entregado'
     );
-```
 
-### Detalles pedidos
-
-```sql
 INSERT INTO detalles_pedidos (pedido_id, producto_id, cantidad, precio_unitario) VALUES
 (1,  1,  2,  4148678.51),
 (2,  2,  1,  2074318.51),
@@ -346,4 +337,3 @@ INSERT INTO detalles_pedidos (pedido_id, producto_id, cantidad, precio_unitario)
 (18, 18, 4,   746769.60),
 (19, 19, 11, 1244616.00),
 (20, 20, 12,  622308.00);
-```

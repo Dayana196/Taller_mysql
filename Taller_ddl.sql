@@ -1,10 +1,8 @@
--- 1. Tabla de tipos de usuarios
 CREATE TABLE tipos_usuarios (
     tipo_id   INT AUTO_INCREMENT PRIMARY KEY,
     nombre    VARCHAR(50)    NOT NULL
 );
 
--- 2. Tabla de usuarios (clientes o empleados)
 CREATE TABLE usuarios (
     usuario_id     INT AUTO_INCREMENT PRIMARY KEY,
     tipo_id        INT NOT NULL,
@@ -21,7 +19,7 @@ CREATE TABLE usuarios (
         ON DELETE RESTRICT
         ON UPDATE CASCADE
 );
--- 3. Tabla de productos
+
 CREATE TABLE proveedores (
     proveedor_id   INT AUTO_INCREMENT PRIMARY KEY,
     nombre         VARCHAR(100)   NOT NULL,
@@ -30,9 +28,9 @@ CREATE TABLE proveedores (
     direccion      VARCHAR(150),
     ciudad         VARCHAR(50),
     pais           VARCHAR(50),
-    fecha_registro DATE           NOT NULL DEFAULT (CURRENT_DATE)
+    fecha_registro DATE NOT NULL DEFAULT (CURRENT_DATE)
 );
--- 4. Tabla de productos
+
 CREATE TABLE productos (
     producto_id INT AUTO_INCREMENT PRIMARY KEY,
     nombre      VARCHAR(50)    NOT NULL,
@@ -42,7 +40,6 @@ CREATE TABLE productos (
     INDEX idx_productos_categoria (categoria)
 );
 
--- 5. Tabla de proveedores de productos
 CREATE TABLE proveedores_productos (
     proveedor_id INT NOT NULL,
     producto_id  INT NOT NULL,
@@ -61,7 +58,6 @@ CREATE TABLE proveedores_productos (
         ON UPDATE CASCADE
 );
 
--- 6. Tabla de empleados, Un empleado está asociado a un registro en 'usuarios'
 CREATE TABLE empleados (
     empleado_id       INT AUTO_INCREMENT PRIMARY KEY,
     usuario_id        INT NOT NULL,
@@ -75,11 +71,10 @@ CREATE TABLE empleados (
         ON UPDATE CASCADE
 );
 
--- 7. Tabla de pedidos
 CREATE TABLE pedidos (
     pedido_id     INT AUTO_INCREMENT PRIMARY KEY,
-    cliente_id    INT NOT NULL,      -- FK a 'usuarios'
-    empleado_id   INT NOT NULL,      -- FK a 'empleados' (quién atendió el pedido)
+    cliente_id    INT NOT NULL,
+    empleado_id   INT NOT NULL,
     fecha_pedido  DATE NOT NULL      DEFAULT (CURRENT_DATE),
     estado        ENUM('Pendiente','Procesando','Enviado','Entregado','Cancelado') NOT NULL DEFAULT 'Pendiente',
     INDEX idx_pedidos_fecha (fecha_pedido),
@@ -95,14 +90,12 @@ CREATE TABLE pedidos (
         ON UPDATE CASCADE
 );
 
--- 8. Tabla de detalles_pedidos
 CREATE TABLE detalles_pedidos (
     detalle_id      INT AUTO_INCREMENT PRIMARY KEY,
     pedido_id       INT NOT NULL,
     producto_id     INT NOT NULL,
     cantidad        INT NOT NULL     DEFAULT 1,
     precio_unitario DECIMAL(10,2) NOT NULL,
-    --
     CONSTRAINT fk_detalles_ped_pedido
         FOREIGN KEY (pedido_id)
         REFERENCES pedidos(pedido_id)
